@@ -1,0 +1,39 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 8px;
+  width: 100%;
+  user-select: none;
+}
+
+.header.dark {
+  background-color: #000000;
+}
+
+.header.light {
+  background-color: #ffffff;
+}
+
+.video-container {
+  width: 100%;
+  max-width: 896px;
+}
+
+.header-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  transition: filter 200ms ease;
+}
+
+/* Theme-specific background for the video element so any empty/letterbox area matches the theme */
+.header.light .header-video {
+  background-color: #ffffff; /* white background in day mode */
+  /* remove any dark background by forcing white; no visual filter applied */
+}
+
+.header.dark .header-video {
+  background-color: #000000; /* black background in dark mode */
+}
